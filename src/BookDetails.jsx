@@ -13,7 +13,8 @@ export default function BookDetails () {
     async function fetchBookDetails() {
       try{
         const response = await fetch (`${baseUrl}/books/${id}`);
-        const bookData = response.book ?? response;
+        const bookData = await response.json();
+        
         setBook(bookData);
       } catch (err) {
         setError(err.message);
@@ -26,14 +27,24 @@ export default function BookDetails () {
 
   return (
     <main id="book">
-      <Link to="/">Back to Catalog</Link>
-      <h1>{book.title}</h1>
-      <h3>{book.author}</h3>
-      <p>{book.description}</p>
       <p>
-        <strong>Status:</strong> {" "}
-        {book.available ? "Available" : "Checked out"}
+        <Link to="/">Back to Catalog</Link>
       </p>
+      <article id="book">
+        <figure>
+          <img src={book.coverimage} alt= {book.title}/>
+        </figure>
+        <section>
+          <h1>{book.title}</h1>
+          <p className="author">{book.author}</p>
+          <p>{book.description}</p>
+          <p>
+            <b>Status:</b>
+            {book.available ? "Available" : "Checked out"}
+          </p>
+          <p>{book.description}</p>
+        </section>
+      </article>
     </main>
   );
 }
