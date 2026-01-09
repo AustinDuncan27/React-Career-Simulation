@@ -36,8 +36,7 @@ export default function Books () {
             
             <section>
               <h2>
-                <Link to={`/books/${book.id}`}>
-                {book.title}
+                <Link to={`/books/${book.id}`}>{book.title}
                 </Link>
               </h2>
 

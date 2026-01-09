@@ -1,4 +1,5 @@
 import Books from "./Books";
+import BookDetails from "./BookDetails";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./auth/AuthContext";
 // import Register from "./auth/Register";
@@ -10,6 +11,7 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           <Route path= "/" element= {<Books/>} />
+          <Route path= "/books/:id" element= {<BookDetails/>}/> 
         </Routes>
       </BrowserRouter>
     </AuthProvider>
