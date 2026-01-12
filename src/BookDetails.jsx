@@ -22,7 +22,6 @@ export default function BookDetails () {
     }
     fetchBookDetails();
   }, [id]);
-  if (error) return <p>Error: {error}</p>
   if (!book) return <p>Loading book details.</p>;
 
   return (

@@ -1,43 +1,44 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 
 export default function Register() {
   const { register } = useAuth();
+  const navigate = useNavigate();
 
-  const [error, setError] = useState(null);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
-  const tryRegister = async (formData) => {
-    setError(null);
+  function handleSubmit (e) {
+    e.preventDefault();
 
-    const username = formData.get("username");
-    const password = formData.get("password");
-    try {
-      await register({ username, password });
-      setPage("activities");
-    } catch (e) {
-      setError(e.message);
-    }
-  };
+    register({ email, password });
+    navigate("/");
+  }
 
   return (
-    <>
-      <h1>Register for an account</h1>
-      <form action={tryRegister}>
+    <main>
+      <h1>Create a Readers Profile!!!</h1>
+      <form onSubmit={handleSubmit}>
         <label>
           Username
-          <input type="text" name="username" required />
         </label>
-        <label>
-          Password
-          <input type="password" name="password" required />
-        </label>
-        <button>Register</button>
-        {error && <p role="alert">{error}</p>}
-      </form>
-      <a onClick={() => setPage("login")}>
-        Already have an account? Log in here.
-      </a>
-    </>
+          <input 
+          placeholder="Email" 
+          value={email} 
+          onChange={(e)=>setEmail(e.target.value)}
+          />
+          <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          />
+
+          <button>Register</button>
+        
+        </form>
+    </main>
   );
 }

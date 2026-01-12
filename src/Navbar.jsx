@@ -3,13 +3,13 @@ import { usePage } from "./PageContext";
 
 
 export default function Navbar() {
-  const { token, logout } = useAuth();
-  const { setPage } = usePage();
+  // const { token, logout } = useAuth();
+  // const { setPage } = usePage();
   return (
     <header>
       <p>Book Buddy</p>
       <nav>
-        <a onClick={() => setPage("activities")}>Activities</a>
+        {/* <a onClick={() => setPage("activities")}>Activities</a>
         {token ? (
           <a onClick={() => logout()}>Log out</a>
         ) : (
@@ -17,7 +17,7 @@ export default function Navbar() {
             <a onClick={() => setPage("register")}>Register</a>
             <a onClick={() => setPage("login")}>Login</a>
           </>
-        )}
+        )} */}
       </nav>
     </header>
   );
