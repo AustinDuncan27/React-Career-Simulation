@@ -27,10 +27,21 @@ li.book {
     padding: .75rem;
     border-radius: 8px;
     border: 2px solid #000000;
+    transition:
+    box-shadow 0.3s ease,
+    transform 0.2s ease,
+    border-color 0.3s ease;
 }
 
 li.book:hover {
     border-color: #4a90e2;
+    box-shadow: 
+    0 0 10px rgba(74,144,226,0.8),
+    0 0 25px rgba(74,144,226,0.8),
+    0 0 50px rgba(74,144,226,0.8);
+
+    transform: scale(1.02);
+    
 }
 
 li.book figure {
@@ -133,11 +144,15 @@ a {
     color: #e63946;
     text-decoration: none;
     font-weight: 600;
+    transition: 
+    transform 0.2s ease,
+    text-shadow 0.2s ease;
+    will-change: transform;
 }
 
 a:hover,a.active {
     text-decoration: underline;
-    text-transform: uppercase;
+    transform: scale(10);
     text-shadow: 
     0 0 5px #00f6ff,
     0 0 10px #00f6ff,
@@ -163,7 +178,10 @@ button {
 
 button:hover {
     background: #357abd;
-    text-transform: uppercase;
+       text-shadow: 
+    0 0 5px #00f6ff,
+    0 0 10px #00f6ff,
+    0 0 20px #00f6ff;
 }
 
 img {
