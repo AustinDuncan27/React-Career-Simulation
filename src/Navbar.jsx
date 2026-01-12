@@ -1,24 +1,36 @@
-import { useAuth } from "../auth/AuthContext";
-import { usePage } from "./PageContext";
-
+import { Link } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
 
 export default function Navbar() {
-  // const { token, logout } = useAuth();
-  // const { setPage } = usePage();
+  const auth = useAuth();
+  const token= auth.token;
+  const logout= auth.logout;
+
   return (
-    <header>
-      <p>Book Buddy</p>
-      <nav>
-        {/* <a onClick={() => setPage("activities")}>Activities</a>
-        {token ? (
-          <a onClick={() => logout()}>Log out</a>
-        ) : (
-          <>
-            <a onClick={() => setPage("register")}>Register</a>
-            <a onClick={() => setPage("login")}>Login</a>
-          </>
-        )} */}
-      </nav>
-    </header>
+    <nav>
+        <h2>Book Buddy</h2>
+        <>
+          <Link to= "/">Books</Link>
+          {!token && (
+            <>
+              <Link to= "/login">Log in</Link>
+            </>
+          )}
+          {token && (
+            <>
+              <Link to= "/profile">Profile</Link>
+              <button onClick={logout}>Log Out</button>
+            </>
+          )} 
+        </>
+    </nav>
   );
 }
+// export default function Navbar() {
+//   return (
+//     <nav>
+//       <h1>Test NavBar</h1>
+//       <p>Books | log in</p>
+//     </nav>
+//   )
+// }

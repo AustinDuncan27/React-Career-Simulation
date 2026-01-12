@@ -6,9 +6,9 @@ const baseUrl = "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api"
 export default function BookDetails () {
   const { id } = useParams();
 
-  const [book, setBook] = useState(null);
-  const [error, setError] = useState(null);
+  const [book, setBook] = useState(null)
 
+  
   useEffect (()=> {
     async function fetchBookDetails() {
       try{

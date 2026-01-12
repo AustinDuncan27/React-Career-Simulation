@@ -5,7 +5,9 @@ const API = "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api";
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(null);
+  const [token, setToken] = useState(() => {
+    return localStorage.getItem('token');
+  });
 
   const register = async (credentials) => {
     const response = await fetch(`${API}/users/register`, {
@@ -19,10 +21,11 @@ export function AuthProvider({ children }) {
       throw Error(result.message);
     }
     setToken(result.token);
+    localStorage.setItem('token', result.token);
   };
 
   const login = async (credentials) => {
-    const response = await fetch(`${API} + "/users/login`, {
+    const response = await fetch(`${API}/users/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(credentials),
@@ -32,16 +35,20 @@ export function AuthProvider({ children }) {
       throw Error(result.message);
     }
     setToken(result.token);
+    localStorage.setItem('token', result.token);
   };
 
   function logout(){
-    setToken(null)
+    setToken(null);
+    localStorage.removeItem('token');
   }
 
   const value = { token, register, login, logout };
-  return <AuthContext.Provider value={value}>
-    {children}
-    </AuthContext.Provider>;
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  );
 }
 
 export function useAuth() {

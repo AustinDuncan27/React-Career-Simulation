@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "./AuthContext";
 
 
@@ -34,6 +34,10 @@ export default function Login() {
           />
           <button>Log In</button>
       </form>
+      <p>
+        Need an account? click here! {" "}
+        <Link to= "/register">Register Here</Link>
+      </p>
     </main>
             );
           }
