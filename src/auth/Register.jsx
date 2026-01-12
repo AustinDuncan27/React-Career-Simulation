@@ -12,13 +12,13 @@ export default function Register() {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    setError(""); // Clear any previous errors
+    setError("");
 
     try {
       await register({ email, password });
-      navigate("/"); // Only navigate after successful registration
+      navigate("/");
     } catch (err) {
-      setError(err.message); // Display the error to the user
+      setError(err.message);
       console.error("Registration failed:", err);
     }
   }
